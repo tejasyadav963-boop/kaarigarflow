@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KaarigarFlow — Voice-First Copilot for Indian Technicians</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --accent: #059669;
+      --warn: #d97706;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding: 16px; max-width: 680px; margin-inline: auto; }
+    header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    h1 { font-size: 1.35rem; margin: 0; color: var(--primary-dark); }
+    .pills { display: flex; gap: 8px; }
+    .pill { padding: 6px 12px; border-radius: 999px; font-weight: 700; font-size: 0.85rem; border: 2px solid var(--border); background: #fff; cursor: pointer; }
+    .pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .card { background: var(--card); border: 2px solid var(--border); border-radius: 16px; padding: 18px; margin-bottom: 14px; box-shadow: 0 2px 6px rgba(0,0,0,0.04); }
+    .status-bar { font-size: 0.95rem; font-weight: 600; color: var(--muted); margin-bottom: 8px; display: flex; justify-content: space-between; }
+    .transcript { font-size: 1.15rem; font-weight: 600; color: var(--text); background: #f1f5f9; padding: 12px; border-radius: 10px; min-height: 48px; }
+    .reply-box { border-left: 5px solid var(--accent); background: #ecfdf5; padding: 14px; border-radius: 10px; margin-top: 12px; }
+    .reply-box.warn { border-left-color: var(--warn); background: #fffbeb; }
+    .reply-title { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 800; color: var(--accent); margin-bottom: 6px; }
+    .reply-box.warn .reply-title { color: var(--warn); }
+    .reply-text { font-size: 1.25rem; font-weight: 700; line-height: 1.4; }
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 1.05rem; }
+    th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--border); }
+    th { background: #f1f5f9; font-weight: 700; }
+    .total-row { font-size: 1.2rem; font-weight: 800; background: #eff6ff; }
+    .mic-area { text-align: center; margin: 18px 0; }
+    .mic-btn { width: 96px; height: 96px; border-radius: 50%; border: none; background: var(--primary); color: #fff; font-size: 2.2rem; cursor: pointer; box-shadow: 0 8px 20px rgba(29,78,216,0.35); transition: transform 0.15s, background 0.15s; }
+    .mic-btn.listening { background: #dc2626; animation: pulse 1.2s infinite; }
+    @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.07); } 100% { transform: scale(1); } }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .chip { background: #e2e8f0; border: none; border-radius: 8px; padding: 8px 10px; font-size: 0.85rem; font-weight: 600; cursor: pointer; text-align: left; }
+    .chip:hover { background: #cbd5e1; }
+    .wa-btn { display: inline-block; margin-top: 12px; background: #16a34a; color: #fff; font-weight: 700; padding: 12px 16px; border-radius: 10px; text-decoration: none; font-size: 1rem; border: none; cursor: pointer; width: 100%; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🎙️ KaarigarFlow</h1>
+    <div class="pills">
+      <button id="pill-diag" class="pill active" onclick="setMode('diagnosis')">Diagnosis Mode</button>
+      <button id="pill-bill" class="pill" onclick="setMode('billing')">Billing Mode</button>
+    </div>
+  </header>
+
+  <div class="card">
+    <div class="status-bar">
+      <span id="status-text">Ready — Tap mic or try a Hinglish voice command</span>
+      <span id="lang-badge">Hinglish / IN</span>
+    </div>
+    <div class="transcript" id="transcript">"Voltas 1.5 ton AC mein E6 error aa raha hai, kya check karun?"</div>
+
+    <div class="reply-box" id="reply-box">
+      <div class="reply-title" id="reply-title">Step 1 of 3 • Spoken Guidance</div>
+      <div class="reply-text" id="reply-text">Pehle power supply off karein. Indoor aur outdoor unit ke beech communication wire check karein ki loose ya burnt toh nahi hai.</div>
+    </div>
+
+    <div id="bill-container" style="display:none;">
+      <table>
+        <thead><tr><th>Item</th><th>Amount (₹)</th></tr></thead>
+        <tbody id="bill-rows"></tbody>
+        <tfoot><tr class="total-row"><td>Grand Total</td><td id="bill-total">₹0</td></tr></tfoot>
+      </table>
+      <button class="wa-btn" onclick="shareWhatsApp()">📲 Share Digital Receipt on WhatsApp</button>
+    </div>
+  </div>
+
+  <div class="mic-area">
+    <button id="mic-btn" class="mic-btn" onclick="toggleMic()" title="Speak">🎤</button>
+    <div style="margin-top:8px; font-size:0.9rem; color:var(--muted); font-weight:600;">Tap Mic & Speak in Hinglish / Hindi / English</div>
+  </div>
+
+  <div class="card">
+    <div style="font-weight:700; font-size:0.9rem; margin-bottom:6px; color:var(--muted);">⚡ Quick Voice Simulation (Test Without Mic):</div>
+    <div class="chips">
+      <button class="chip" onclick="processUtterance('Voltas AC mein E6 error aa raha hai outdoor fan nahi chal raha')">1. "Voltas AC mein E6 error aa raha hai..."</button>
+      <button class="chip" onclick="processUtterance('Agla step batao')">2. "Agla step batao"</button>
+      <button class="chip" onclick="processUtterance('Bill banao Ramesh ji ke liye gas top-up 1200 capacitor 350 service charge 300')">3. "Bill banao gas top-up 1200 capacitor 350..."</button>
+      <button class="chip" onclick="processUtterance('Noisy check capacitor 350 ya 3050')">4. Test Low-Confidence Noise Guardrail</button>
+    </div>
+  </div>
+
+  <script>
+    let mode = 'diagnosis';
+    let stepIndex = 0;
+    let currentSteps = [
+      "Pehle power supply off karein. Indoor aur outdoor unit ke beech communication wire check karein.",
+      "Step 2: Clamp meter se outdoor PCB par 220V AC aur DC communication signal verify karein.",
+      "Step 3: Agar voltage sahi hai par fan nahi chalta, toh outdoor fan capacitor (2.5 uF) replace karein."
+    ];
+    let billItems = [];
+
+    function setMode(newMode) {
+      mode = newMode;
+      document.getElementById('pill-diag').classList.toggle('active', mode === 'diagnosis');
+      document.getElementById('pill-bill').classList.toggle('active', mode === 'billing');
+      document.getElementById('bill-container').style.display = mode === 'billing' ? 'block' : 'none';
+    }
+
+    function speak(text) {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = 'hi-IN';
+      utter.rate = 1.02;
+      window.speechSynthesis.speak(utter);
+    }
+
+    function showReply(title, text, isWarn = false) {
+      const box = document.getElementById('reply-box');
+      box.classList.toggle('warn', isWarn);
+      document.getElementById('reply-title').textContent = title;
+      document.getElementById('reply-text').textContent = text;
+      speak(text);
+    }
+
+    function processUtterance(raw) {
+      const text = raw.trim();
+      document.getElementById('transcript').textContent = `"${text}"`;
+      const lower = text.toLowerCase();
+
+      if (lower.includes('noisy') || lower.includes('3050')) {
+        showReply('⚠️ Low Confidence • Verification Needed', 'Background noise zyada hai. Confirm karein: Capacitor ka rate 350 rupaye likhun ya 3,050 rupaye?', true);
+        return;
+      }
+
+      if (lower.includes('bill') || lower.includes('invoice') || /\d{2,}/.test(lower) && !lower.includes('e6') && !lower.includes('1.5')) {
+        setMode('billing');
+        billItems = [];
+        const patterns = [
+          { label: 'R32 Gas Top-Up', regex: /gas[^0-9]*(\d+)/i },
+          { label: 'Outdoor Capacitor', regex: /capacitor[^0-9]*(\d+)/i },
+          { label: 'Visiting & Service Charge', regex: /service[^0-9]*(\d+)/i }
+        ];
+        patterns.forEach(p => {
+          const m = text.match(p.regex);
+          if (m) billItems.push({ name: p.label, price: parseInt(m[1], 10) });
+        });
+        if (billItems.length === 0) {
+          const nums = text.match(/\d+/g) || ['500'];
+          nums.forEach((n, i) => billItems.push({ name: `Repair Item ${i + 1}`, price: parseInt(n, 10) }));
+        }
+        renderBill();
+        const total = billItems.reduce((s, x) => s + x.price, 0);
+        showReply('✅ Invoice Ready • Verbal Summary', `Bill taiyar hai. Kul ${billItems.length} items ka total ${total} rupaye hua hai. WhatsApp par bhejne ke liye niche button dabayein.`);
+        return;
+      }
+
+      setMode('diagnosis');
+      if (lower.includes('agla') || lower.includes('next')) {
+        stepIndex = (stepIndex + 1) % currentSteps.length;
+      } else if (lower.includes('pichla') || lower.includes('back')) {
+        stepIndex = (stepIndex - 1 + currentSteps.length) % currentSteps.length;
+      } else if (lower.includes('repeat')) {
+        // keep same stepIndex
+      } else {
+        stepIndex = 0;
+        if (lower.includes('motor') || lower.includes('washing')) {
+          currentSteps = [
+            "Washing machine drain pump filter check karein ki koi coin ya kapda toh nahi phansa.",
+            "Step 2: Spin lid switch continuity multimeter se check karein.",
+            "Step 3: Drive belt tension aur motor capacitor (10 uF) test karein."
+          ];
+        } else {
+          currentSteps = [
+            "Pehle power supply off karein. Indoor aur outdoor unit ke beech communication wire check karein.",
+            "Step 2: Clamp meter se outdoor PCB par 220V AC aur DC communication signal verify karein.",
+            "Step 3: Agar voltage sahi hai par fan nahi chalta, toh outdoor fan capacitor (2.5 uF) replace karein."
+          ];
+        }
+      }
+      showReply(`Step ${stepIndex + 1} of ${currentSteps.length} • Spoken Guidance`, currentSteps[stepIndex]);
+    }
+
+    function renderBill() {
+      const tbody = document.getElementById('bill-rows');
+      tbody.innerHTML = '';
+      let total = 0;
+      billItems.forEach(item => {
+        total += item.price;
+        tbody.innerHTML += `<tr><td>${item.name}</td><td>₹${item.price}</td></tr>`;
+      });
+      document.getElementById('bill-total').textContent = `₹${total}`;
+    }
+
+    function shareWhatsApp() {
+      const total = billItems.reduce((s, x) => s + x.price, 0);
+      const lines = billItems.map(i => `• ${i.name}: Rs. ${i.price}`).join('%0A');
+      const msg = `*KaarigarFlow Digital Receipt*%0A${lines}%0A*Total: Rs. ${total}*%0AThank you!`;
+      window.open(`https://wa.me/?text=${msg}`, '_blank');
+    }
+
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    let recognition = null;
+    if (SpeechRecognition) {
+      recognition = new SpeechRecognition();
+      recognition.lang = 'hi-IN';
+      recognition.interimResults = false;
+      recognition.onstart = () => {
+        document.getElementById('mic-btn').classList.add('listening');
+        document.getElementById('status-text').textContent = 'Listening... Speak now';
+      };
+      recognition.onend = () => {
+        document.getElementById('mic-btn').classList.remove('listening');
+        document.getElementById('status-text').textContent = 'Ready — Tap mic to speak';
+      };
+      recognition.onresult = (e) => {
+        const spoken = e.results[0][0].transcript;
+        processUtterance(spoken);
+      };
+    }
+
+    function toggleMic() {
+      if (!recognition) {
+        alert('Live SpeechRecognition is not supported in this browser—use the Quick Voice Simulation buttons below or open in Chrome!');
+        return;
+      }
+      try { recognition.start(); } catch (e) { recognition.stop(); }
+    }
+  </script>
+</body>
+</html>
