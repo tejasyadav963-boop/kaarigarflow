@@ -17,32 +17,35 @@
       --border: #cbd5e1;
     }
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--text); padding: 16px; max-width: 680px; margin-inline: auto; }
-    header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding: 16px; max-width: 720px; margin-inline: auto; }
+    header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; flex-wrap: wrap; gap: 8px; }
     h1 { font-size: 1.35rem; margin: 0; color: var(--primary-dark); }
     .pills { display: flex; gap: 8px; }
-    .pill { padding: 6px 12px; border-radius: 999px; font-weight: 700; font-size: 0.85rem; border: 2px solid var(--border); background: #fff; cursor: pointer; }
+    .pill { padding: 7px 14px; border-radius: 999px; font-weight: 700; font-size: 0.85rem; border: 2px solid var(--border); background: #fff; cursor: pointer; }
     .pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
     .card { background: var(--card); border: 2px solid var(--border); border-radius: 16px; padding: 18px; margin-bottom: 14px; box-shadow: 0 2px 6px rgba(0,0,0,0.04); }
-    .status-bar { font-size: 0.95rem; font-weight: 600; color: var(--muted); margin-bottom: 8px; display: flex; justify-content: space-between; }
-    .transcript { font-size: 1.15rem; font-weight: 600; color: var(--text); background: #f1f5f9; padding: 12px; border-radius: 10px; min-height: 48px; }
+    .status-bar { font-size: 0.9rem; font-weight: 600; color: var(--muted); margin-bottom: 8px; display: flex; justify-content: space-between; }
+    .transcript { font-size: 1.1rem; font-weight: 600; color: var(--text); background: #f1f5f9; padding: 12px; border-radius: 10px; min-height: 48px; }
     .reply-box { border-left: 5px solid var(--accent); background: #ecfdf5; padding: 14px; border-radius: 10px; margin-top: 12px; }
     .reply-box.warn { border-left-color: var(--warn); background: #fffbeb; }
-    .reply-title { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 800; color: var(--accent); margin-bottom: 6px; }
+    .reply-title { font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 800; color: var(--accent); margin-bottom: 6px; }
     .reply-box.warn .reply-title { color: var(--warn); }
-    .reply-text { font-size: 1.25rem; font-weight: 700; line-height: 1.4; }
+    .reply-text { font-size: 1.2rem; font-weight: 700; line-height: 1.45; }
     table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 1.05rem; }
     th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--border); }
     th { background: #f1f5f9; font-weight: 700; }
     .total-row { font-size: 1.2rem; font-weight: 800; background: #eff6ff; }
-    .mic-area { text-align: center; margin: 18px 0; }
-    .mic-btn { width: 96px; height: 96px; border-radius: 50%; border: none; background: var(--primary); color: #fff; font-size: 2.2rem; cursor: pointer; box-shadow: 0 8px 20px rgba(29,78,216,0.35); transition: transform 0.15s, background 0.15s; }
+    .mic-area { text-align: center; margin: 16px 0; }
+    .mic-btn { width: 92px; height: 92px; border-radius: 50%; border: none; background: var(--primary); color: #fff; font-size: 2.2rem; cursor: pointer; box-shadow: 0 8px 20px rgba(29,78,216,0.35); transition: transform 0.15s, background 0.15s; }
     .mic-btn.listening { background: #dc2626; animation: pulse 1.2s infinite; }
     @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.07); } 100% { transform: scale(1); } }
-    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-    .chip { background: #e2e8f0; border: none; border-radius: 8px; padding: 8px 10px; font-size: 0.85rem; font-weight: 600; cursor: pointer; text-align: left; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .chip { background: #e2e8f0; border: none; border-radius: 8px; padding: 8px 11px; font-size: 0.85rem; font-weight: 600; cursor: pointer; text-align: left; }
     .chip:hover { background: #cbd5e1; }
-    .wa-btn { display: inline-block; margin-top: 12px; background: #16a34a; color: #fff; font-weight: 700; padding: 12px 16px; border-radius: 10px; text-decoration: none; font-size: 1rem; border: none; cursor: pointer; width: 100%; }
+    .wa-btn { display: inline-block; margin-top: 12px; background: #16a34a; color: #fff; font-weight: 700; padding: 12px 16px; border-radius: 10px; font-size: 1rem; border: none; cursor: pointer; width: 100%; }
+    .text-fallback { display: flex; gap: 8px; margin-top: 10px; }
+    .text-fallback input { flex: 1; padding: 10px 12px; border: 2px solid var(--border); border-radius: 10px; font-size: 0.95rem; }
+    .text-fallback button { padding: 10px 16px; background: var(--primary-dark); color: #fff; border: none; border-radius: 10px; font-weight: 700; cursor: pointer; }
   </style>
 </head>
 <body>
@@ -56,8 +59,8 @@
 
   <div class="card">
     <div class="status-bar">
-      <span id="status-text">Ready — Tap mic or try a Hinglish voice command</span>
-      <span id="lang-badge">Hinglish / IN</span>
+      <span id="status-text">Ready — Speak any fault or bill in Hinglish / Hindi / English</span>
+      <span id="lang-badge">Auto Hinglish / IN</span>
     </div>
     <div class="transcript" id="transcript">"Voltas 1.5 ton AC mein E6 error aa raha hai, kya check karun?"</div>
 
@@ -67,8 +70,9 @@
     </div>
 
     <div id="bill-container" style="display:none;">
+      <div id="customer-label" style="font-weight:700; margin-top:10px; color:var(--primary-dark);">Customer: Walk-in Client</div>
       <table>
-        <thead><tr><th>Item</th><th>Amount (₹)</th></tr></thead>
+        <thead><tr><th>Item Description</th><th>Amount (₹)</th></tr></thead>
         <tbody id="bill-rows"></tbody>
         <tfoot><tr class="total-row"><td>Grand Total</td><td id="bill-total">₹0</td></tr></tfoot>
       </table>
@@ -78,28 +82,97 @@
 
   <div class="mic-area">
     <button id="mic-btn" class="mic-btn" onclick="toggleMic()" title="Speak">🎤</button>
-    <div style="margin-top:8px; font-size:0.9rem; color:var(--muted); font-weight:600;">Tap Mic & Speak in Hinglish / Hindi / English</div>
+    <div style="margin-top:8px; font-size:0.9rem; color:var(--muted); font-weight:600;">Tap Mic & Speak Naturally (Any Appliance, Fault, or Bill)</div>
   </div>
 
   <div class="card">
-    <div style="font-weight:700; font-size:0.9rem; margin-bottom:6px; color:var(--muted);">⚡ Quick Voice Simulation (Test Without Mic):</div>
+    <div style="font-weight:700; font-size:0.9rem; margin-bottom:6px; color:var(--muted);">⚡ Sample Voice Commands (Click or Speak Similar):</div>
     <div class="chips">
-      <button class="chip" onclick="processUtterance('Voltas AC mein E6 error aa raha hai outdoor fan nahi chal raha')">1. "Voltas AC mein E6 error aa raha hai..."</button>
-      <button class="chip" onclick="processUtterance('Agla step batao')">2. "Agla step batao"</button>
-      <button class="chip" onclick="processUtterance('Bill banao Ramesh ji ke liye gas top-up 1200 capacitor 350 service charge 300')">3. "Bill banao gas top-up 1200 capacitor 350..."</button>
-      <button class="chip" onclick="processUtterance('Noisy check capacitor 350 ya 3050')">4. Test Low-Confidence Noise Guardrail</button>
+      <button class="chip" onclick="processUtterance('Voltas AC mein E6 error aa raha hai outdoor fan nahi chal raha')">AC E6 Error</button>
+      <button class="chip" onclick="processUtterance('Washing machine paani drain nahi kar rahi OE error hai')">Washing Machine Drain</button>
+      <button class="chip" onclick="processUtterance('Inverter bar bar overload dikha raha hai aur MCB trip ho rahi hai')">Inverter / MCB Trip</button>
+      <button class="chip" onclick="processUtterance('Agla step batao')">"Agla step"</button>
+      <button class="chip" onclick="processUtterance('Voltage kitna aana chahiye?')">"Voltage check?"</button>
+      <button class="chip" onclick="processUtterance('Bill banao Sharma ji ke liye compressor 3200, copper pipe 650, gas 1100, service charge 350')">Dynamic Voice Bill</button>
+      <button class="chip" onclick="processUtterance('Add 250 rupaye tape aur clamp')">Add Item to Bill</button>
+      <button class="chip" onclick="processUtterance('Noisy check capacitor 350 ya 3050')">Noise Guardrail</button>
+    </div>
+    <div class="text-fallback">
+      <input id="custom-input" type="text" placeholder="Or type any Hinglish command to test engine..." onkeydown="if(event.key==='Enter') runCustom()" />
+      <button onclick="runCustom()">Test</button>
     </div>
   </div>
 
   <script>
     let mode = 'diagnosis';
     let stepIndex = 0;
-    let currentSteps = [
-      "Pehle power supply off karein. Indoor aur outdoor unit ke beech communication wire check karein.",
-      "Step 2: Clamp meter se outdoor PCB par 220V AC aur DC communication signal verify karein.",
-      "Step 3: Agar voltage sahi hai par fan nahi chalta, toh outdoor fan capacitor (2.5 uF) replace karein."
-    ];
+    let activeTopic = 'ac_e6';
     let billItems = [];
+    let customerName = 'Walk-in Client';
+    let pendingConfirm = null;
+
+    const KNOWLEDGE_BASE = [
+      {
+        id: 'ac_e6',
+        keywords: ['e6', 'e4', 'e1', 'ac', 'air conditioner', 'inverter ac', 'outdoor', 'cooling', 'voltas', 'daikin', 'lg'],
+        voltage: 'Indoor aur outdoor communication line par 12V se 24V DC pulse aur main terminal par 220V–240V AC aana chahiye.',
+        steps: [
+          'Step 1: Pehle main MCB off karein. Indoor aur outdoor unit ke beech communication wire aur terminal joints check karein.',
+          'Step 2: Clamp meter se outdoor PCB par 220V AC supply aur sensor connector continuity verify karein.',
+          'Step 3: Agar supply sahi hai par outdoor fan ya compressor start nahi hota, toh running capacitor (2.5 uF / 35 uF) replace karke test karein.'
+        ]
+      },
+      {
+        id: 'washing',
+        keywords: ['washing', 'machine', 'drain', 'spin', 'drum', 'oe', 'e2', 'paani', 'kapde'],
+        voltage: 'Drain pump motor aur inlet valve coil par 220V AC supply check karein.',
+        steps: [
+          'Step 1: Machine unplug karein aur front bottom drain pump filter kholkar phanse hue coins ya lint saaf karein.',
+          'Step 2: Drain hose pipe check karein ki kahin se muda ya block toh nahi hai.',
+          'Step 3: Agar filter saaf hai, toh drain pump coil resistance (150–250 ohms) aur lid switch continuity multimeter se test karein.'
+        ]
+      },
+      {
+        id: 'fridge',
+        keywords: ['fridge', 'refrigerator', 'freezer', 'thanda', 'relay', 'olp', 'compressor click'],
+        voltage: 'Compressor relay par 220V AC aur running current 0.8A se 1.4A ke beech hona chahiye.',
+        steps: [
+          'Step 1: Fridge ke piche compressor ke paas lage PTC relay aur Overload Protector (OLP) ko nikaal kar shake karein—agar rattling sound aaye toh relay kharab hai.',
+          'Step 2: Compressor ke Common, Start, aur Run pins par multimeter se continuity check karein ki body earth toh nahi hai.',
+          'Step 3: Thermostat knob aur defrost timer/sensor check karein agar freezer mein zyada barf jam rahi hai.'
+        ]
+      },
+      {
+        id: 'electrical',
+        keywords: ['mcb', 'inverter', 'battery', 'trip', 'wiring', 'short', 'fuse', 'board', 'switch', 'fan', 'regulator'],
+        voltage: 'Phase aur Neutral ke beech 220V–240V AC, aur Neutral-Earth ke beech 2V se kam hona chahiye.',
+        steps: [
+          'Step 1: Sabhi heavy appliances (geyser, AC, iron) unplug karein aur MCB on karke dekhein ki fault load ka hai ya internal wiring ka.',
+          'Step 2: Inverter overload ya low-battery beep ke liye battery terminals par DC voltage (12.4V+ per battery) aur distilled water level check karein.',
+          'Step 3: Tester aur clamp meter se phase-to-neutral leakage isolate karke loose terminal tight karein.'
+        ]
+      },
+      {
+        id: 'plumbing',
+        keywords: ['pipe', 'tap', 'nal', 'motor', 'pump', 'water', 'leak', 'tank', 'pressure', 'geyser'],
+        voltage: 'Water booster pump ke liye 220V AC aur capacitor 8–10 uF check karein.',
+        steps: [
+          'Step 1: Main gate valve band karein. Agar water motor chal rahi hai par paani nahi chadh raha, toh priming plug kholkar airlock nikaalein.',
+          'Step 2: Non-return valve (NRV) aur suction pipe joint check karein ki kahin se hawa toh nahi khinch raha.',
+          'Step 3: Leakage joint par purana Teflon tape hatakar naya PTFE tape 8–10 rounds lagakar tight karein.'
+        ]
+      },
+      {
+        id: 'bike_ev',
+        keywords: ['bike', 'scooter', 'ev', 'scooty', 'start', 'plug', 'battery', 'throttle', 'hero', 'bajaj', 'honda', 'ola'],
+        voltage: '12V battery idle par 12.6V aur self-start cranking ke waqt 10.5V se upar rehni chahiye.',
+        steps: [
+          'Step 1: Kill switch, side-stand sensor, aur main ignition fuse check karein.',
+          'Step 2: Spark plug kholkar carbon saaf karein aur body se touch karke spark check karein; EV scooter mein throttle aur brake cut-off switch verify karein.',
+          'Step 3: Battery terminal voltage aur charging socket output check karein.'
+        ]
+      }
+    ];
 
     function setMode(newMode) {
       mode = newMode;
@@ -125,65 +198,138 @@
       speak(text);
     }
 
-    function processUtterance(raw) {
+    function extractBillItems(text) {
+      // Clean filler phrases while preserving item-price pairs
+      let cleaned = text
+        .replace(/bill\s*banao|invoice\s*banao|add\s*karo|aur\s*add|rupaye|rupees|rs\.?|₹|ka\s*rate|ke\s*liye/gi, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+
+      // Match patterns like "compressor 3200" or "3200 compressor"
+      const pairRegex = /([a-zA-Z\u0900-\u097F\s\-&]+?)\s+(\d+(?:\.\d+)?)/g;
+      const found = [];
+      let match;
+      while ((match = pairRegex.exec(cleaned)) !== null) {
+        let name = match[1]
+          .replace(/^(aur|and|plus|with|for|customer|client)\s+/i, '')
+          .trim();
+        const price = parseFloat(match[2]);
+        if (name.length >= 2 && price > 0) {
+          name = name.charAt(0).toUpperCase() + name.slice(1);
+          found.push({ name, price });
+        }
+      }
+      return found;
+    }
+
+    function processUtterance(raw, confidence = 0.95) {
       const text = raw.trim();
+      if (!text) return;
       document.getElementById('transcript').textContent = `"${text}"`;
       const lower = text.toLowerCase();
 
-      if (lower.includes('noisy') || lower.includes('3050')) {
-        showReply('⚠️ Low Confidence • Verification Needed', 'Background noise zyada hai. Confirm karein: Capacitor ka rate 350 rupaye likhun ya 3,050 rupaye?', true);
+      // 1. Handle confirmation of a pending low-confidence check
+      if (pendingConfirm && (lower.includes('haan') || lower.includes('yes') || lower.includes('confirm') || lower.includes('theek'))) {
+        const confirmed = pendingConfirm;
+        pendingConfirm = null;
+        processUtterance(confirmed, 0.99);
         return;
       }
 
-      if (lower.includes('bill') || lower.includes('invoice') || /\d{2,}/.test(lower) && !lower.includes('e6') && !lower.includes('1.5')) {
+      // 2. Low-confidence / noise guardrail
+      if (confidence < 0.78 || lower.includes('noisy') || lower.includes('3050')) {
+        pendingConfirm = 'Bill banao Capacitor 350';
+        showReply(
+          '⚠️ Low Confidence • Verification Needed',
+          'Background noise zyada hai. Confirm karein: Capacitor ka rate 350 rupaye likhun ya 3,050 rupaye? "Haan confirm" bolein.',
+          true
+        );
+        return;
+      }
+
+      // 3. Billing commands (new bill, add item, clear bill)
+      const isAddCommand = lower.startsWith('add') || lower.includes('jod do') || lower.includes('aur ');
+      const hasNumbers = /\d{2,}/.test(lower);
+      const isBillIntent = lower.includes('bill') || lower.includes('invoice') || lower.includes('kharcha') || lower.includes('charge') || (hasNumbers && !lower.includes('e6') && !lower.includes('e4') && !lower.includes('1.5') && !lower.includes('220') && !lower.includes('12v'));
+
+      if (lower.includes('clear bill') || lower.includes('naya bill')) {
         setMode('billing');
         billItems = [];
-        const patterns = [
-          { label: 'R32 Gas Top-Up', regex: /gas[^0-9]*(\d+)/i },
-          { label: 'Outdoor Capacitor', regex: /capacitor[^0-9]*(\d+)/i },
-          { label: 'Visiting & Service Charge', regex: /service[^0-9]*(\d+)/i }
-        ];
-        patterns.forEach(p => {
-          const m = text.match(p.regex);
-          if (m) billItems.push({ name: p.label, price: parseInt(m[1], 10) });
-        });
-        if (billItems.length === 0) {
-          const nums = text.match(/\d+/g) || ['500'];
-          nums.forEach((n, i) => billItems.push({ name: `Repair Item ${i + 1}`, price: parseInt(n, 10) }));
+        customerName = 'Walk-in Client';
+        renderBill();
+        showReply('🧾 New Bill Ready', 'Purana bill clear kar diya hai. Ab items aur unke rate bolein.');
+        return;
+      }
+
+      if (isBillIntent || (mode === 'billing' && hasNumbers)) {
+        setMode('billing');
+        const nameMatch = text.match(/([A-Z][a-z]+\s*(?:ji|sharma|verma|singh|khan|patel|kumar)?)\s+ke\s+liye/i);
+        if (nameMatch) {
+          customerName = nameMatch[1].trim();
+        }
+        const extracted = extractBillItems(text);
+        if (!isAddCommand) {
+          billItems = [];
+        }
+        if (extracted.length > 0) {
+          billItems.push(...extracted);
+        } else if (hasNumbers) {
+          const nums = text.match(/\d+/g);
+          nums.forEach((n, idx) => billItems.push({ name: `Service / Part ${billItems.length + idx + 1}`, price: parseInt(n, 10) }));
         }
         renderBill();
         const total = billItems.reduce((s, x) => s + x.price, 0);
-        showReply('✅ Invoice Ready • Verbal Summary', `Bill taiyar hai. Kul ${billItems.length} items ka total ${total} rupaye hua hai. WhatsApp par bhejne ke liye niche button dabayein.`);
+        showReply(
+          '✅ Invoice Updated • Verbal Summary',
+          `${customerName} ke bill mein ${billItems.length} items hain. Kul total ${total} rupaye hua hai. WhatsApp par bhejne ke liye niche button dabayein.`
+        );
         return;
       }
 
+      // 4. Diagnosis Mode (Navigation, Voltage Q&A, or Any Appliance Fault)
       setMode('diagnosis');
+      const currentEntry = KNOWLEDGE_BASE.find(k => k.id === activeTopic) || KNOWLEDGE_BASE[0];
+
       if (lower.includes('agla') || lower.includes('next')) {
-        stepIndex = (stepIndex + 1) % currentSteps.length;
-      } else if (lower.includes('pichla') || lower.includes('back')) {
-        stepIndex = (stepIndex - 1 + currentSteps.length) % currentSteps.length;
-      } else if (lower.includes('repeat')) {
-        // keep same stepIndex
-      } else {
-        stepIndex = 0;
-        if (lower.includes('motor') || lower.includes('washing')) {
-          currentSteps = [
-            "Washing machine drain pump filter check karein ki koi coin ya kapda toh nahi phansa.",
-            "Step 2: Spin lid switch continuity multimeter se check karein.",
-            "Step 3: Drive belt tension aur motor capacitor (10 uF) test karein."
-          ];
-        } else {
-          currentSteps = [
-            "Pehle power supply off karein. Indoor aur outdoor unit ke beech communication wire check karein.",
-            "Step 2: Clamp meter se outdoor PCB par 220V AC aur DC communication signal verify karein.",
-            "Step 3: Agar voltage sahi hai par fan nahi chalta, toh outdoor fan capacitor (2.5 uF) replace karein."
-          ];
-        }
+        stepIndex = (stepIndex + 1) % currentEntry.steps.length;
+        showReply(`Step ${stepIndex + 1} of ${currentEntry.steps.length} • Spoken Guidance`, currentEntry.steps[stepIndex]);
+        return;
       }
-      showReply(`Step ${stepIndex + 1} of ${currentSteps.length} • Spoken Guidance`, currentSteps[stepIndex]);
+      if (lower.includes('pichla') || lower.includes('back') || lower.includes('previous')) {
+        stepIndex = (stepIndex - 1 + currentEntry.steps.length) % currentEntry.steps.length;
+        showReply(`Step ${stepIndex + 1} of ${currentEntry.steps.length} • Spoken Guidance`, currentEntry.steps[stepIndex]);
+        return;
+      }
+      if (lower.includes('repeat') || lower.includes('dobara')) {
+        showReply(`Step ${stepIndex + 1} of ${currentEntry.steps.length} • Repeated`, currentEntry.steps[stepIndex]);
+        return;
+      }
+      if (lower.includes('voltage') || lower.includes('volt') || lower.includes('meter')) {
+        showReply('⚡ Multimeter Reference', currentEntry.voltage);
+        return;
+      }
+
+      // Match best category from knowledge base, or build a smart universal diagnostic flow
+      let matched = KNOWLEDGE_BASE.find(entry => entry.keywords.some(kw => lower.includes(kw)));
+      if (!matched) {
+        matched = {
+          id: 'custom',
+          voltage: 'Main input terminal par 220V–240V AC aur control PCB par 5V/12V DC supply check karein.',
+          steps: [
+            `Step 1: "${text}" ke liye pehle main power supply off karein aur loose wire, burnt fuse, ya connector carbon inspect karein.`,
+            'Step 2: Multimeter se main input voltage aur sensor/switch continuity test karein.',
+            'Step 3: Faulty component isolate karke replace karein aur load test ke baad "Bill banao" bolkar receipt banayein.'
+          ]
+        };
+        KNOWLEDGE_BASE.push(matched);
+      }
+      activeTopic = matched.id;
+      stepIndex = 0;
+      showReply(`Step 1 of ${matched.steps.length} • Spoken Guidance`, matched.steps[0]);
     }
 
     function renderBill() {
+      document.getElementById('customer-label').textContent = `Customer: ${customerName}`;
       const tbody = document.getElementById('bill-rows');
       tbody.innerHTML = '';
       let total = 0;
@@ -197,8 +343,16 @@
     function shareWhatsApp() {
       const total = billItems.reduce((s, x) => s + x.price, 0);
       const lines = billItems.map(i => `• ${i.name}: Rs. ${i.price}`).join('%0A');
-      const msg = `*KaarigarFlow Digital Receipt*%0A${lines}%0A*Total: Rs. ${total}*%0AThank you!`;
+      const msg = `*KaarigarFlow Digital Receipt*%0ACustomer: ${customerName}%0A${lines}%0A*Grand Total: Rs. ${total}*%0AThank you!`;
       window.open(`https://wa.me/?text=${msg}`, '_blank');
+    }
+
+    function runCustom() {
+      const input = document.getElementById('custom-input');
+      if (input.value.trim()) {
+        processUtterance(input.value.trim(), 0.95);
+        input.value = '';
+      }
     }
 
     const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -209,21 +363,21 @@
       recognition.interimResults = false;
       recognition.onstart = () => {
         document.getElementById('mic-btn').classList.add('listening');
-        document.getElementById('status-text').textContent = 'Listening... Speak now';
+        document.getElementById('status-text').textContent = 'Listening... Speak naturally in Hinglish / Hindi / English';
       };
       recognition.onend = () => {
         document.getElementById('mic-btn').classList.remove('listening');
-        document.getElementById('status-text').textContent = 'Ready — Tap mic to speak';
+        document.getElementById('status-text').textContent = 'Ready — Speak any fault or bill';
       };
       recognition.onresult = (e) => {
-        const spoken = e.results[0][0].transcript;
-        processUtterance(spoken);
+        const res = e.results[0][0];
+        processUtterance(res.transcript, res.confidence || 0.9);
       };
     }
 
     function toggleMic() {
       if (!recognition) {
-        alert('Live SpeechRecognition is not supported in this browser—use the Quick Voice Simulation buttons below or open in Chrome!');
+        alert('Open in Google Chrome or Microsoft Edge for live mic, or use the sample buttons / text input below!');
         return;
       }
       try { recognition.start(); } catch (e) { recognition.stop(); }
