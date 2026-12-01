@@ -9,5 +9,5 @@ KaarigarFlow is a hands-free, Hinglish-first voice assistant for independent Ind
 3. Noise & Low-Confidence Guardrail: Asks for verbal confirmation whenever background noise makes numbers or error codes ambiguous.
 
  How to Run (Zero Secret Keys Required)
-- Live Demo:** Open the GitHub Pages link in Chrome/Edge and tap the microphone button (or use the built-in Quick Voice Simulation buttons).
-- Local:** Download `index.html` and double-click to open in any modern browser. No API keys, backend servers, or installations needed.
+- Live Demo: Open the GitHub Pages link in Chrome/Edge and tap the microphone button (or use the built-in Quick Voice Simulation buttons).
+- Local:Download `index.html` and double-click to open in any modern browser. No API keys, backend servers, or installations needed.
